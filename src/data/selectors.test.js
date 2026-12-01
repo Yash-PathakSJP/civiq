@@ -7,6 +7,7 @@ import {
   filterClusters,
   filterComplaints,
   getNextStep,
+  sortRecords,
   setActionStatus,
 } from './selectors.js'
 
@@ -44,12 +45,39 @@ describe('filtering', () => {
   it('filters problem groups case-insensitively and respects the selected locality', () => {
     expect(filterClusters(clusters, '  DRAIN ', 'Bhopal (all)')).toEqual([clusters[0]])
     expect(filterClusters(clusters, '', 'MP Nagar')).toEqual([clusters[1]])
+    expect(filterClusters(clusters, 'undefined', 'Bhopal (all)')).toEqual([])
   })
 
   it('searches complaint IDs and descriptions without changing source records', () => {
     expect(filterComplaints(complaints, 'gr-2', 'Bhopal (all)')).toEqual([complaints[1]])
     expect(filterComplaints(complaints, 'drain', 'MP Nagar')).toEqual([])
+    expect(filterComplaints(complaints, 'undefined', 'Bhopal (all)')).toEqual([])
     expect(complaints).toHaveLength(2)
+  })
+
+  it('searches complaint status and source as well as issue details', () => {
+    const records = [{ id: 'GR-3', status: 'Open', source: 'Field note', locality: 'Kolar', verification: 'Reported' }]
+    expect(filterComplaints(records, 'field note', 'Bhopal (all)')).toEqual(records)
+    expect(filterComplaints(records, 'reported', 'Bhopal (all)')).toEqual(records)
+    expect(filterComplaints(records, 'resolved', 'Bhopal (all)')).toEqual([])
+  })
+})
+
+describe('sorting', () => {
+  const rows = [
+    { id: 'A-10', count: 10, value: null },
+    { id: 'A-2', count: 2, value: 'Alpha' },
+    { id: 'A-1', count: 1, value: 'Zulu' },
+  ]
+
+  it('sorts numeric and text values in either direction without mutating input', () => {
+    expect(sortRecords(rows, (row) => row.count).map((row) => row.id)).toEqual(['A-1', 'A-2', 'A-10'])
+    expect(sortRecords(rows, (row) => row.id, 'desc').map((row) => row.id)).toEqual(['A-10', 'A-2', 'A-1'])
+    expect(rows.map((row) => row.id)).toEqual(['A-10', 'A-2', 'A-1'])
+  })
+
+  it('keeps missing values last in both sort directions', () => {
+    expect(sortRecords(rows, (row) => row.value, 'desc').map((row) => row.id)).toEqual(['A-1', 'A-2', 'A-10'])
   })
 })
 
@@ -90,6 +118,17 @@ describe('intervention outcomes', () => {
       { before: 4, after: 2, outcome: 'Under follow-up' },
       { before: 4, after: 3, outcome: 'Under follow-up' },
     ])
+  })
+
+  it('does not claim recurrence without any before-intervention baseline', () => {
+    const [result] = deriveInterventions({
+      records: [{ id: 'I-zero', clusterId: 'C-pending', actionId: 'A-zero', date: '2026-02-01' }],
+      actions: [{ id: 'A-zero', status: 'Completed' }],
+      complaints: [{ clusterId: 'C-pending', date: '2026-02-02' }],
+      clusters,
+    })
+
+    expect(result).toMatchObject({ before: 0, after: 1, outcome: 'Under follow-up' })
   })
 
   it('rejects broken fixture references instead of failing later in the UI', () => {

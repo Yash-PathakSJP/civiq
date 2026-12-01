@@ -30,10 +30,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        landing: ['Sora', 'sans-serif'],
-        login: ['Fraunces', 'serif'],
-        dash: ['Plus Jakarta Sans', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        landing: ['Sora', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        login: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+        dash: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         display: ['clamp(2.5rem, 5vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.045em' }],

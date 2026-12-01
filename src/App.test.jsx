@@ -9,9 +9,22 @@ function BrokenRoute() {
 }
 
 describe('application routes', () => {
+  it('lets visitors explore the live demo dataset from the landing-page hotspot story', async () => {
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('heading', { name: /The issue isn’t the ticket/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /MP Nagar/ }))
+    expect(screen.getByRole('heading', { name: 'Water Supply Quality Concern' })).toBeInTheDocument()
+    expect(screen.getByText('Four reports in 15 days, all open')).toBeInTheDocument()
+  })
+
   it('renders a useful 404 page for unknown paths', () => {
     render(
-      <MemoryRouter initialEntries={['/not-a-civiq-route']}>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={['/not-a-civiq-route']}>
         <App />
       </MemoryRouter>,
     )
@@ -23,7 +36,7 @@ describe('application routes', () => {
 
   it('preserves the demo-to-dashboard navigation with lazy dashboard pages', async () => {
     render(
-      <MemoryRouter initialEntries={['/demo']}>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={['/demo']}>
         <App />
       </MemoryRouter>,
     )
@@ -34,10 +47,33 @@ describe('application routes', () => {
     expect(await screen.findByRole('heading', { name: 'What needs your attention today?' })).toBeInTheDocument()
   })
 
+  it('searches matching problem groups and opens their root-cause analysis', async () => {
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={['/dashboard']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    await screen.findByRole('heading', { name: 'What needs your attention today?' })
+    const complaintMetric = screen.getByText('Complaints grouped').parentElement.querySelector('[data-display]')
+    const openMetric = screen.getByText('Still open').parentElement.querySelector('[data-display]')
+    expect(complaintMetric).toHaveTextContent('29')
+    expect(openMetric).toHaveTextContent('8')
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Search' }), { target: { value: 'Kolar' } })
+    expect(complaintMetric).toHaveTextContent('7')
+    expect(openMetric).toHaveTextContent('1')
+    expect(screen.getByRole('heading', { name: 'Solid Waste Overflow' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Recurring Drainage Blockage' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('link', { name: /See all 7 complaints and why this keeps happening/ }))
+    expect(await screen.findByRole('heading', { name: 'Solid Waste Overflow' })).toBeInTheDocument()
+  })
+
   it('catches route rendering errors and provides recovery navigation', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     render(
-      <MemoryRouter initialEntries={['/broken']}>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={['/broken']}>
         <RouteErrorBoundary>
           <BrokenRoute />
         </RouteErrorBoundary>

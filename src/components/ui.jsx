@@ -15,16 +15,16 @@ export const Logo = ({ light = false }) => (
 
 export const Wrap = ({ id, className = '', children }) => (
   <section id={id} className={`scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 ${className}`}>
-    <Reveal className="mx-auto w-full max-w-6xl">{children}</Reveal>
+    <Reveal className="mx-auto w-full max-w-7xl">{children}</Reveal>
   </section>
 )
 
 export const Eyebrow = ({ children, light = false }) => (
-  <p className={`mb-3 text-xs font-bold uppercase tracking-[.16em] ${light ? 'text-cyan-200' : 'text-teal'}`}>{children}</p>
+  <p className={`mb-3 text-[10px] font-bold uppercase tracking-[.2em] ${light ? 'text-[#c8d8ae]' : 'text-teal-dark'}`}>{children}</p>
 )
 
 export const H2 = ({ children, light = false }) => (
-  <h2 className={`max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl ${light ? 'text-white' : 'text-navy'}`}>{children}</h2>
+  <h2 className={`max-w-3xl text-[clamp(2.15rem,4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-.045em] ${light ? 'text-white' : 'text-navy'}`}>{children}</h2>
 )
 
 export const Lead = ({ children, light = false }) => (
@@ -32,7 +32,7 @@ export const Lead = ({ children, light = false }) => (
 )
 
 export const Card = ({ children, className = '' }) => (
-  <div className={`rounded-card border border-slate-200/90 bg-white p-5 shadow-card sm:p-6 ${className}`}>{children}</div>
+  <div className={`landing-card rounded-[1.35rem] border border-line bg-white p-5 shadow-card sm:p-6 ${className}`}>{children}</div>
 )
 
 export const IconBox = ({ icon: Icon, tone = 'teal' }) => (
@@ -44,9 +44,9 @@ export const IconBox = ({ icon: Icon, tone = 'teal' }) => (
 )
 
 export const Cta = ({ to = '/demo', href, ghost = false, light = false, onClick, className = '', children }) => {
-  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 ${
+  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 ${
     ghost
-      ? light ? 'border border-white/35 text-white hover:bg-white/10' : 'border border-teal text-teal hover:bg-teal/5'
+      ? light ? 'border border-white/35 text-white hover:bg-white/10' : 'border border-line bg-white/70 text-navy hover:border-teal/40 hover:bg-teal-tint/60'
       : 'bg-teal text-white shadow-sm shadow-teal/20 hover:-translate-y-0.5 hover:bg-teal-dark'
   } ${className}`
 

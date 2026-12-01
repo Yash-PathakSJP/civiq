@@ -5,8 +5,20 @@ import { Modal, Badge, Btn, Note } from './kit.jsx'
 export default function ActionModal({ id, onClose }) {
   const { actions, assignAction, setActionStatus, addActionNote, clusters } = useDemo()
   const [note, setNote] = useState('')
+  const [noteError, setNoteError] = useState('')
   const a = actions.find((x) => x.id === id)
   const c = a && clusters.find((x) => x.id === a.clusterId)
+  const submitNote = (event) => {
+    event.preventDefault()
+    if (!note.trim()) {
+      setNoteError('Enter a note before adding it.')
+      return
+    }
+
+    addActionNote(a.id, note)
+    setNote('')
+    setNoteError('')
+  }
 
   if (!a || !c) {
     return (
@@ -39,7 +51,14 @@ export default function ActionModal({ id, onClose }) {
         <section aria-label="Demo notes">
           <div className="mb-2 flex items-center justify-between gap-3"><h3 className="text-xs font-semibold text-navy">Notes</h3><span className="text-[11px] text-secondary">{a.notes.length} saved</span></div>
           <div className="space-y-2">{a.notes.map((n, i) => <p key={i} className="rounded-lg border border-line bg-white px-3 py-2 text-sm leading-relaxed text-secondary">{n}</p>)}</div>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a demo note" aria-label="Add a demo note" className="min-w-0 flex-1 border border-line bg-white px-3 py-2.5 text-sm" /><Btn className="w-full sm:w-auto" onClick={() => { if (note.trim()) { addActionNote(a.id, note); setNote('') } }}>Add note</Btn></div>
+          <form onSubmit={submitNote} className="mt-3">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input value={note} onChange={(e) => { setNote(e.target.value); setNoteError('') }} placeholder="Add a demo note" aria-label="Add a demo note" aria-invalid={Boolean(noteError)} aria-describedby={noteError ? 'action-note-error' : undefined} required maxLength={500} className="min-w-0 flex-1 border border-line bg-white px-3 py-2.5 text-sm" />
+              <Btn type="submit" className="w-full sm:w-auto">Add note</Btn>
+            </div>
+            {noteError && <p id="action-note-error" className="mt-2 text-xs font-medium text-risk-dark" role="alert">{noteError}</p>}
+            <p className="mt-1 text-right text-[10px] text-secondary">{note.length}/500</p>
+          </form>
         </section>
         <Note>Simulated action. Nothing is submitted to any government department.</Note>
       </div>

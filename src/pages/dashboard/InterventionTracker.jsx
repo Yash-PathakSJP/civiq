@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CheckCircle2, ClipboardList, Eye, Repeat } from 'lucide-react'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 import { useDemo } from '../../context/DemoDataContext.jsx'
-import { PageHead, Stat, Table, Badge, Card, H3, Note } from '../../components/dashboard/kit.jsx'
+import { PageHead, Stat, Table, Badge, Card, Empty, H3, Note } from '../../components/dashboard/kit.jsx'
 
 const steps = ['Issue Detected', 'Action Taken', 'Follow-up', 'Recurrence Monitoring']
 const outcomeCopy = {
@@ -12,7 +12,16 @@ const outcomeCopy = {
 }
 
 export default function InterventionTracker() {
-  const { interventions: ivs } = useDemo(), [sel, setSel] = useState('I-301'), s = ivs.find((i) => i.id === sel)
+  const { interventions: ivs } = useDemo(), [sel, setSel] = useState('I-301'), s = ivs.find((i) => i.id === sel) ?? ivs[0]
+  if (!s) {
+    return (
+      <div className="space-y-6">
+        <PageHead title="Follow-up" desc="Review what happened after each intervention. Complaint trends are observations, not proof that an action caused a change." />
+        <Card><Empty>No intervention records are available yet.</Empty></Card>
+      </div>
+    )
+  }
+
   const at = s.status === 'Completed' ? (s.outcome === 'Under follow-up' ? 2 : 3) : s.status === 'In Progress' ? 1 : 0
   const resultRows = [
     ['Follow-up date', s.follow],
@@ -38,14 +47,14 @@ export default function InterventionTracker() {
         </div>
         <div className="p-3 sm:p-4">
           <Table selectedRowId={sel} rows={ivs} onRow={(i) => setSel(i.id)} rowActionText="View" rowActionLabel="View follow-up" cols={[
-            ['ID', (i) => <span className="font-semibold text-navy">{i.id}</span>],
-            ['Problem group', (i) => <><p className="font-semibold text-navy">{i.cluster.title}</p><p className="text-xs text-secondary">{i.cluster.locality}</p></>],
-            ['Action taken', (i) => i.action.title],
-            ['Date', (i) => i.date],
-            ['Status', (i) => <Badge>{i.status}</Badge>],
-            ['Follow-up', (i) => i.follow],
-            ['Complaints since', (i) => <span className="font-semibold text-navy">{i.after}</span>],
-            ['Outcome', (i) => <Badge>{i.outcome}</Badge>],
+            ['ID', (i) => <span className="font-semibold text-navy">{i.id}</span>, (i) => i.id],
+            ['Problem group', (i) => <><p className="font-semibold text-navy">{i.cluster.title}</p><p className="text-xs text-secondary">{i.cluster.locality}</p></>, (i) => i.cluster.title],
+            ['Action taken', (i) => i.action.title, (i) => i.action.title],
+            ['Date', (i) => i.date, (i) => i.date],
+            ['Status', (i) => <Badge>{i.status}</Badge>, (i) => i.status],
+            ['Follow-up', (i) => i.follow, (i) => i.follow],
+            ['Complaints since', (i) => <span className="font-semibold text-navy">{i.after}</span>, (i) => i.after],
+            ['Outcome', (i) => <Badge>{i.outcome}</Badge>, (i) => i.outcome],
           ]} />
         </div>
       </Card>

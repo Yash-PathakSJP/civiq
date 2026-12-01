@@ -7,7 +7,7 @@ export default function Reveal({ as: Element = 'div', delay = 0, className = '',
     const element = ref.current
     if (!element) return
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       element.classList.add('is-visible')
       return
     }

@@ -4,6 +4,28 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { Modal, Table } from './kit.jsx'
 
 describe('dashboard table actions', () => {
+  it('sorts numeric columns in ascending and descending order', () => {
+    render(
+      <Table
+        rows={[
+          { id: 'C-10', count: 10 },
+          { id: 'C-2', count: 2 },
+        ]}
+        cols={[['Complaints', (record) => record.count, (record) => record.count]]}
+      />,
+    )
+
+    const sortButton = screen.getByRole('button', { name: /Complaints/ })
+    fireEvent.click(sortButton)
+    expect(screen.getAllByRole('row')[1]).toHaveTextContent('2')
+    expect(screen.getAllByRole('row')[2]).toHaveTextContent('10')
+    expect(sortButton.closest('th')).toHaveAttribute('aria-sort', 'ascending')
+
+    fireEvent.click(sortButton)
+    expect(screen.getAllByRole('row')[1]).toHaveTextContent('10')
+    expect(sortButton.closest('th')).toHaveAttribute('aria-sort', 'descending')
+  })
+
   it('provides a keyboard-operable semantic action and prevents nested click duplication', () => {
     const onRow = vi.fn()
     const row = { id: 'GR-1', title: 'Drain blockage' }

@@ -16,7 +16,7 @@ vi.mock('./LeafletComplaintMap.jsx', () => ({
 describe('on-demand complaint map', () => {
   it('loads the map component only after the user requests it', async () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <DemoProvider>
           <ComplaintMapPanel />
         </DemoProvider>

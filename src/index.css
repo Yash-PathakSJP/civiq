@@ -3,50 +3,123 @@
 @tailwind utilities;
 
 :root {
-  --civiq-navy: 16 40 63;
-  --civiq-navy-dark: 12 32 50;
-  --civiq-navy-light: 82 101 121;
-  --civiq-secondary: 82 101 121;
-  --civiq-teal: 17 124 131;
-  --civiq-teal-dark: 14 99 105;
-  --civiq-teal-light: 44 145 151;
-  --civiq-teal-tint: 232 244 244;
-  --civiq-mist: 243 246 249;
+  --civiq-navy: 44 67 53;
+  --civiq-navy-dark: 30 48 37;
+  --civiq-navy-light: 92 105 91;
+  --civiq-secondary: 109 117 105;
+  --civiq-teal: 78 111 83;
+  --civiq-teal-dark: 53 83 61;
+  --civiq-teal-light: 151 174 133;
+  --civiq-teal-tint: 234 239 229;
+  --civiq-mist: 246 246 240;
   --civiq-white: 255 255 255;
-  --civiq-amber: 214 163 74;
-  --civiq-amber-dark: 132 94 35;
-  --civiq-amber-tint: 250 245 234;
-  --civiq-risk: 200 75 75;
-  --civiq-risk-dark: 161 55 55;
-  --civiq-risk-tint: 252 238 238;
-  --civiq-border: 225 232 239;
+  --civiq-amber: 190 148 79;
+  --civiq-amber-dark: 126 92 42;
+  --civiq-amber-tint: 248 243 231;
+  --civiq-risk: 177 89 71;
+  --civiq-risk-dark: 143 66 53;
+  --civiq-risk-tint: 250 239 234;
+  --civiq-border: 226 229 219;
   --radius-card: 1rem;
-  --shadow-card: 0 4px 18px rgb(16 40 63 / 5%);
+  --shadow-card: 0 5px 20px rgb(44 67 53 / 5%);
   --space-rhythm: 0.5rem;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-white font-sans text-slate-700 antialiased; }
+body { @apply bg-mist font-sans text-slate-700 antialiased; }
 button, input, select { font: inherit; }
 ::selection { background: rgb(var(--civiq-teal) / 18%); }
 
 .landing, .login, .dash { font-family: theme('fontFamily.sans'); }
+.landing {
+  --civiq-navy: 43 61 47;
+  --civiq-navy-dark: 31 48 36;
+  --civiq-navy-light: 91 103 88;
+  --civiq-secondary: 108 115 102;
+  --civiq-teal: 76 107 75;
+  --civiq-teal-dark: 50 78 54;
+  --civiq-teal-light: 157 177 137;
+  --civiq-teal-tint: 235 239 229;
+  --civiq-mist: 247 247 241;
+  --civiq-border: 226 229 218;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: rgb(var(--civiq-mist));
+  color: rgb(var(--civiq-navy));
+}
 .landing :is(h1, h2, h3, h4, h5, h6) { font-family: theme('fontFamily.landing'); }
+.landing .landing-hero-title { font-family: theme('fontFamily.login'); font-weight: 500; }
+.landing .landing-hero-emphasis { color: rgb(var(--civiq-teal)); font-style: italic; }
+.landing .landing-card {
+  box-shadow: 0 8px 26px rgb(var(--civiq-navy) / 4%);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+.landing .landing-card:hover {
+  border-color: rgb(var(--civiq-teal) / 24%);
+  box-shadow: 0 16px 38px rgb(var(--civiq-navy) / 8%);
+  transform: translateY(-3px);
+}
+.landing-nav { box-shadow: 0 5px 20px rgb(var(--civiq-navy) / 3%); }
+.landing-hero-grid {
+  background:
+    radial-gradient(ellipse at 86% 28%, rgb(var(--civiq-teal-light) / 15%), transparent 36%),
+    radial-gradient(ellipse at 22% 96%, rgb(var(--civiq-amber) / 8%), transparent 40%),
+    linear-gradient(90deg, transparent 49.9%, rgb(var(--civiq-navy) / 3%) 50%, transparent 50.1%),
+    linear-gradient(0deg, transparent 49.9%, rgb(var(--civiq-navy) / 3%) 50%, transparent 50.1%);
+  background-size: auto, auto, 76px 76px, 76px 76px;
+  mask-image: linear-gradient(90deg, transparent, black 62%);
+}
+.landing-preview-orbit {
+  border: 1px solid rgb(var(--civiq-teal) / 10%);
+  background: radial-gradient(ellipse at center, rgb(var(--civiq-teal-light) / 12%), transparent 68%);
+  animation: orbit-breathe 7s ease-in-out infinite alternate;
+}
+.landing-preview-window { box-shadow: 0 28px 80px rgb(var(--civiq-navy) / 13%); }
+.landing-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+}
+.landing-scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--civiq-teal));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+.landing-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(var(--civiq-border));
+  border-radius: 999px;
+  background: rgb(var(--civiq-white));
+  color: rgb(var(--civiq-navy));
+  box-shadow: 0 8px 24px rgb(var(--civiq-navy) / 12%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+.landing-back-to-top[data-visible="true"] { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.landing-back-to-top:hover { background: rgb(var(--civiq-teal-tint)); }
+@keyframes orbit-breathe {
+  from { transform: scale(.98); opacity: .7; }
+  to { transform: scale(1.02); opacity: 1; }
+}
 .login :is(h1, h2, h3, h4, h5, h6) { font-family: theme('fontFamily.login'); }
 .dash :is(h1, h2, h3, h4, h5, h6, [data-display]) { font-family: theme('fontFamily.dash'); }
 .dash :is(table, small, [class~="text-xs"], [class~="text-sm"]) { font-family: theme('fontFamily.sans'); }
 
-.hero-mesh {
-  background:
-    radial-gradient(ellipse at 82% 18%, rgb(var(--civiq-teal-light) / 24%), transparent 34%),
-    radial-gradient(ellipse at 40% 100%, rgb(var(--civiq-teal) / 22%), transparent 44%),
-    radial-gradient(ellipse at 2% 5%, rgb(var(--civiq-navy-light) / 58%), transparent 38%);
-}
-.hero-dots {
-  background-image: radial-gradient(rgb(255 255 255 / 18%) .8px, transparent .8px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(90deg, transparent 4%, black 70%);
-}
 .mobile-nav-menu {
   max-height: 0;
   opacity: 0;
@@ -128,6 +201,7 @@ button, input, select { font: inherit; }
 .civiq-marker-pin--low { background: rgb(var(--civiq-teal)); }
 
 .dash {
+  min-height: 100vh;
   color: rgb(var(--civiq-navy-light));
   background: rgb(var(--civiq-mist));
 }
@@ -135,25 +209,28 @@ button, input, select { font: inherit; }
   border-color: rgb(var(--civiq-border));
   background: rgb(var(--civiq-white));
   box-shadow: var(--shadow-card);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 .dash .dash-card.dashboard-issue-card {
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 .dash .dash-card.dashboard-issue-card:hover {
-  border-color: rgb(var(--civiq-teal) / 30%);
-  box-shadow: 0 10px 24px rgb(var(--civiq-navy) / 8%);
+  border-color: rgb(var(--civiq-teal) / 35%);
+  box-shadow: 0 12px 28px rgb(var(--civiq-navy) / 9%);
+  transform: translateY(-2px);
 }
 .dash .text-slate-500,
 .dash .text-slate-600 { color: rgb(var(--civiq-secondary)); }
 .dash .border-slate-200,
 .dash .border-slate-300 { border-color: rgb(var(--civiq-border)); }
 .dash .border-slate-100 { border-color: rgb(var(--civiq-border) / 70%); }
-.dash .bg-slate-50 { background-color: rgb(248 250 252); }
+.dash .bg-slate-50 { background-color: rgb(250 250 247); }
 .dash input:not([type="checkbox"]):not([type="radio"]),
 .dash select,
 .dash textarea {
   border-color: rgb(var(--civiq-border));
   border-radius: .75rem;
+  background-color: rgb(var(--civiq-white));
 }
 .dash input:not([type="checkbox"]):not([type="radio"]):focus,
 .dash select:focus,
@@ -172,7 +249,7 @@ button, input, select { font: inherit; }
   scrollbar-width: thin;
 }
 .dash .dash-table thead {
-  background: rgb(var(--civiq-mist));
+  background: rgb(249 249 245);
   color: rgb(var(--civiq-navy-light));
 }
 .dash .dash-table th {
@@ -201,18 +278,18 @@ button, input, select { font: inherit; }
   outline-offset: 3px;
 }
 .dash .dash-table-shell--problem-groups {
-  border-top: 3px solid rgb(var(--civiq-amber));
-  background: rgb(var(--civiq-border));
+  border-top: 3px solid rgb(var(--civiq-teal-light));
+  background: rgb(var(--civiq-white));
 }
 .dash .dash-table--problem-groups {
   table-layout: fixed;
 }
 .dash .dash-table--problem-groups thead {
-  background: rgb(var(--civiq-navy));
-  color: rgb(var(--civiq-white));
+  background: rgb(239 241 233);
+  color: rgb(var(--civiq-navy));
 }
 .dash .dash-table--problem-groups th {
-  border-right: 1px solid rgb(255 255 255 / 12%);
+  border-right: 1px solid rgb(var(--civiq-border) / 75%);
   font-size: .64rem;
   letter-spacing: .075em;
 }
@@ -242,6 +319,37 @@ button, input, select { font: inherit; }
   background: rgb(var(--civiq-teal-tint));
 }
 
+.dash main > div > * {
+  animation: dashboard-enter 620ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.dash main > div > *:nth-child(2) { animation-delay: 70ms; }
+.dash main > div > *:nth-child(3) { animation-delay: 130ms; }
+.dash main > div > *:nth-child(4) { animation-delay: 190ms; }
+.dash main > div > *:nth-child(n + 5) { animation-delay: 240ms; }
+.dash .dash-card:not(.dashboard-issue-card):hover {
+  border-color: rgb(var(--civiq-teal) / 25%);
+  box-shadow: 0 9px 24px rgb(var(--civiq-navy) / 7%);
+}
+.dash .dash-nav-link {
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.dash .dash-nav-link:hover { transform: translateX(2px); }
+.dash .dash-sidebar { box-shadow: 8px 0 28px rgb(var(--civiq-navy) / 4%); }
+.dash .dash-topbar { backdrop-filter: blur(14px); }
+.dash .dash-modal {
+  animation: modal-enter 240ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.dash .dash-page-title { letter-spacing: -.045em; }
+
+@keyframes dashboard-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes modal-enter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
 .reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0) scale(.99);
@@ -256,5 +364,12 @@ button, input, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .landing-preview-orbit { animation: none !important; }
+  .dash main > div > * { animation: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
+@media (max-width: 640px) {
+  .dash .dash-table-shell { border-radius: .85rem; }
+  .civiq-leaflet-map { height: 17rem; }
 }

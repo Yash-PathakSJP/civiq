@@ -1,6 +1,10 @@
 const DAY_MS = 24 * 60 * 60 * 1000
 const ACTION_STATUSES = new Set(['Pending', 'In Progress', 'Completed'])
 
+function containsTerm(values, term) {
+  return !term || values.filter((value) => value != null).join(' ').toLowerCase().includes(term)
+}
+
 export function calculateRecurrenceRate(records, windowDays = 30) {
   const resolved = records.filter((record) => record.status === 'Resolved')
   if (resolved.length === 0) return null
@@ -18,7 +22,7 @@ export function filterClusters(records, query, locality) {
   const term = query.trim().toLowerCase()
   return records.filter((cluster) => (
     (locality === 'Bhopal (all)' || cluster.locality === locality)
-    && (!term || `${cluster.title} ${cluster.locality} ${cluster.category} ${cluster.area}`.toLowerCase().includes(term))
+    && containsTerm([cluster.id, cluster.title, cluster.locality, cluster.category, cluster.area, cluster.priority, cluster.verification, cluster.why], term)
   ))
 }
 
@@ -26,8 +30,24 @@ export function filterComplaints(records, query, locality) {
   const term = query.trim().toLowerCase()
   return records.filter((complaint) => (
     (locality === 'Bhopal (all)' || complaint.locality === locality)
-    && (!term || `${complaint.id} ${complaint.description} ${complaint.locality} ${complaint.category}`.toLowerCase().includes(term))
+    && containsTerm([complaint.id, complaint.clusterId, complaint.issue, complaint.description, complaint.locality, complaint.category, complaint.source, complaint.status, complaint.verification], term)
   ))
+}
+
+export function sortRecords(records, getValue, direction = 'asc') {
+  const multiplier = direction === 'desc' ? -1 : 1
+  return [...records].sort((a, b) => {
+    const left = getValue(a)
+    const right = getValue(b)
+    if (left == null && right != null) return 1
+    if (right == null && left != null) return -1
+    if (left == null || right == null) return 0
+
+    const comparison = typeof left === 'number' && typeof right === 'number'
+      ? left - right
+      : String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: 'base' })
+    return comparison * multiplier
+  })
 }
 
 export function deriveInterventions({ records, actions, complaints, clusters }) {
@@ -41,7 +61,7 @@ export function deriveInterventions({ records, actions, complaints, clusters }) 
     const groupComplaints = complaints.filter((item) => item.clusterId === intervention.clusterId)
     const before = groupComplaints.filter((item) => item.date < intervention.date).length
     const after = groupComplaints.length - before
-    const outcome = action.status !== 'Completed'
+    const outcome = action.status !== 'Completed' || before === 0
       ? 'Under follow-up'
       : after <= before * 0.5
         ? 'Reduced'

@@ -23,12 +23,12 @@ export default function IssueIntelligence() {
         <div className="grid gap-3 sm:grid-cols-3"><Sel label="Type of problem" value={cat} onChange={setCat} options={u('category')} /><Sel label="Area" value={loc} onChange={setLoc} options={u('locality')} /><Sel label="Show" value={show} onChange={setShow} options={['All groups', 'Waiting for a next step', 'Keeps coming back']} /></div>
       </section>
       <Table variant="problem-groups" rows={rows} onRow={open} rowActionText="Open" rowActionLabel="Open problem group" cols={[
-        ['Problem group', (c) => <><p className="font-medium text-navy">{c.title}</p><p className="text-xs text-slate-500">{c.category}</p></>],
-        ['Where', (c) => <>{c.locality}<p className="text-xs text-slate-500">{c.area}</p></>],
-        ['Complaints', (c) => <><b>{c.count}</b> total<p className="text-xs text-slate-500">{c.openCount} still open</p></>],
-        ['Keeps coming back?', (c) => (c.recurrence == null ? <span className="text-slate-400">Not enough data</span> : c.recurrence >= 50 ? <Badge>Recurring</Badge> : <span className="text-slate-500">No</span>)],
-        ['Priority', (c) => <Badge>{c.priority}</Badge>],
-        ['What to do next', (c) => <span className="text-slate-700">{stepFor(c.id).text}</span>],
+        ['Problem group', (c) => <><p className="font-medium text-navy">{c.title}</p><p className="text-xs text-slate-500">{c.category}</p></>, (c) => c.title],
+        ['Where', (c) => <>{c.locality}<p className="text-xs text-slate-500">{c.area}</p></>, (c) => c.locality],
+        ['Complaints', (c) => <><b>{c.count}</b> total<p className="text-xs text-slate-500">{c.openCount} still open</p></>, (c) => c.count],
+        ['Keeps coming back?', (c) => (c.recurrence == null ? <span className="text-slate-400">Not enough data</span> : c.recurrence >= 50 ? <Badge>Recurring</Badge> : <span className="text-slate-500">No</span>), (c) => c.recurrence],
+        ['Priority', (c) => <Badge>{c.priority}</Badge>, (c) => rank[c.priority]],
+        ['What to do next', (c) => <span className="text-slate-700">{stepFor(c.id).text}</span>, (c) => stepFor(c.id).text],
       ]} />
     </div>
   )

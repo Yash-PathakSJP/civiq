@@ -6,7 +6,7 @@ import RootCauseAnalysis from './RootCauseAnalysis.jsx'
 
 function renderRootCause(initialEntry) {
   return render(
-    <MemoryRouter initialEntries={[initialEntry]}>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={[initialEntry]}>
       <DemoProvider>
         <Routes>
           <Route path="/dashboard/root-cause" element={<RootCauseAnalysis />} />

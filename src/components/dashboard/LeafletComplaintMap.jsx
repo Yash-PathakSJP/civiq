@@ -117,7 +117,9 @@ export default function LeafletComplaintMap({ clusters, location, onOpenCluster 
             <Popup>
               <div className="min-w-40">
                 <p className="font-semibold text-navy">{item.cluster.title}</p>
-                <p className="mt-1 text-xs text-slate-600">{item.cluster.locality} · {item.cluster.count} complaints</p>
+                <p className="mt-1 text-xs text-slate-600">{item.cluster.locality}, {item.cluster.area}</p>
+                <p className="mt-1 text-xs text-slate-600">{item.cluster.count} similar · {item.cluster.openCount} open</p>
+                <p className="mt-1 text-[10px] font-semibold text-slate-500">{item.cluster.category} · {item.cluster.priority} priority</p>
                 <button onClick={() => onOpenCluster(item.cluster.id)} className="mt-2 text-xs font-semibold text-teal hover:underline">Open problem group</button>
               </div>
             </Popup>

@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-white font-sans text-slate-700 antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.rv{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+.font-display{font-family:Sora,Inter,sans-serif}
+.font-serif-i{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.dash-a{stroke-dasharray:4 8;animation:dash 2s linear infinite}
+@keyframes fadein{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.fadein{animation:fadein .6s cubic-bezier(.22,1,.36,1)}
+.no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.dash-a,.fadein{animation:none}.rv{opacity:1;transform:none;filter:none}}
+
+.dash h1,.dash h2,.dash h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.01em}
